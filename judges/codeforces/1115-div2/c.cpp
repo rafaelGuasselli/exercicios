@@ -5,10 +5,10 @@ using namespace std;
 int minPiecesToBreakLevel(multiset<int, greater<int>>& ordem, int levelStrength, int m) {
 	int count = 0;
 	for (auto& val: ordem) {
-		if (levelStrength <= 0 || levelStrength == m) {
+		if (levelStrength <= 0 || count == m) {
 			return count;
 		}
-
+		
 		count++;
 		levelStrength -= val;
 	}
@@ -61,9 +61,8 @@ signed main() {
 				ordem.insert(mat[i][j]);
 			}
 
-			int a = minPiecesToBreakLevel(ordem, v[i], m);
-			cout<<a<<endl;
-			minimo = min(minimo, minPiecesToBreakLevel(ordem, v[i], m));
+			int minPieces = minPiecesToBreakLevel(ordem, v[i], m);
+			minimo = min(minimo, minPieces);
 		}
 
 		cout<<minimo<<endl;
